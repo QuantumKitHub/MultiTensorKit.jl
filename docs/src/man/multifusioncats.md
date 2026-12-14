@@ -1,6 +1,6 @@
 # [Extending to multifusion category theory](@id multifusion_cat_theory)
 
-This section will explain how to go from a fusion category to a multifusion category, as well as why one would want to consider the latter.
+This section explains how to go from a fusion category to a multifusion category, as well as why one would want to consider the latter.
 Multifusion categories naturally embed the structure of **bimodule categories**.
 To explain this, we must start by explaining module categories over fusion categories, following this up with (invertible) bimodule categories, and finishing off with the multifusion structure.
 
@@ -18,7 +18,7 @@ $${}^\mathcal{D}\!F^{\alpha \beta \gamma}: \alpha \otimes (\beta \otimes \gamma)
 <img src="../img/Fmove_D.svg" alt="" width="70%" class="color-invertible"/>
 ``` 
 
-We can consider the **right module category** $\mathcal{M}$ over $\mathcal{D}$, which is a category (not necessarily fusion!) with (isomorphism classes of) simple objects $\mathcal{I}_\mathcal{M} = \{A,B,...\}$, a right action 
+We can consider the **right module category** $\mathcal{M}$ over $\mathcal{D}$, which is a category (generally not fusion!) with (isomorphism classes of) simple objects $\mathcal{I}_\mathcal{M} = \{A,B,...\}$, a right action 
 
 $$\triangleleft: \mathcal{M} \times \mathcal{D} \rightarrow \mathcal{M}$$
 
@@ -45,7 +45,7 @@ while the **left module associator** is a natural isomorphism that acts as
 $${}^\triangleright\!F^{abA}: (a \otimes b) \triangleright A \rightarrow a \triangleright (b \triangleright A)$$
 
 for $\mathcal{I}_\mathcal{C} = \{a,b,...\}$.
-The left module associator also fulfills a mixed pentagon equation with ${}^\mathcal{C}\!F$.
+The left module associator also fulfils a mixed pentagon equation with ${}^\mathcal{C}\!F$.
 An F-move with ${}^\mathcal{C}\!F$ takes on the form:
 
 ```@raw html
@@ -59,7 +59,7 @@ A $(\mathcal{C}, \mathcal{D})$-**bimodule category** is a module category, now d
 $${}^{\bowtie}\!F^{aA\alpha}: (a \triangleright A) \triangleleft \alpha \rightarrow a \triangleright (A \triangleleft \alpha)$$
 
 for $a \in \mathcal{I}_\mathcal{C}, \alpha \in \mathcal{I}_\mathcal{D}, A \in \mathcal{I}_\mathcal{M}$.
-The bimodule associator fulfills a mixed pentagon equation with the module associators.
+The bimodule associator fulfils a mixed pentagon equation with the module associators.
 An F-move with ${}^{\bowtie}\!F$ is given by:
 
 ```@raw html
@@ -87,8 +87,8 @@ $$\mathcal{M} \times \mathcal{M}^{\text{op}} \rightarrow \mathcal{C}, \quad \mat
 ## Invertible bimodule categories and Morita equivalence
 
 The bimodule categories we consider are restricted to be **invertible**.
-This means that this bimodule category fulfills the condition $\mathcal{C} \equiv \mathcal{D}^*_\mathcal{M}$, or in other words the two fusion categories $\mathcal{C}$ and $\mathcal{D}$ are **Morita equivalent** (or each other's **Morita dual** with respect to $\mathcal{M}$).
-Morita equivalence between $\mathcal{C}$ and $\mathcal{D}$ can be shown to hold if and only if the bimodule category fulfills
+This means that this bimodule category fulfils the condition $\mathcal{C} \equiv \mathcal{D}^*_\mathcal{M}$, or in other words the two fusion categories $\mathcal{C}$ and $\mathcal{D}$ are **Morita equivalent** (or each other's **Morita dual** with respect to $\mathcal{M}$).
+Morita equivalence between $\mathcal{C}$ and $\mathcal{D}$ can be shown to hold if and only if the bimodule category fulfils
 
 $$\mathcal{M} \boxtimes_\mathcal{D} \mathcal{M}^\text{op} \simeq \mathcal{C}, \quad \text{and} \quad \mathcal{M}^\text{op} \boxtimes_\mathcal{C} \mathcal{M} \simeq \mathcal{D},$$
 
@@ -100,10 +100,9 @@ A fusion category has the important condition that $\mathsf{End}_\mathcal{C}(1_\
 If we drop this condition, then we consider a **multifusion category**.
 We assume the multifusion category itself to be indecomposable, meaning it is not the direct sum of two non-trivial multifusion categories.
 Let us call this multifusion category $\mathcal{C}$.
-It will be clear in a moment that this will not be ambiguous.
 Its unit can then be decomposed as
 
-$$1_\mathcal{C} = \bigoplus_{i=1}^r 1_r,$$
+$$1_\mathcal{C} = \bigoplus_{i=1}^r 1_i,$$
 
 i.e., it is decomposed into simple unit objects of the subcategories $\mathcal{C}_{ij} \coloneqq 1_i \otimes \mathcal{C} \otimes 1_j$.
 With this, we see that the multifusion category itself can be decomposed into its subcategories
@@ -120,7 +119,6 @@ In particular, the tensor product
 $$\otimes_\mathcal{C}: \mathcal{C}_{ij} \times \mathcal{C}_{kl} \rightarrow \delta_{jk}\mathcal{C}_{il}$$
 
 takes on the same structure as the product of two matrix units.
-This is not a coincidence; there is a deep relation between multifusion categories and matrix algebras [etingof2016tensor; Section 4.3](@cite).
 
 Given a subcategory $\mathcal{C}_{ij}$, we can define the **left** unit as the unit object of the fusion category $\mathcal{C}_i$, while the **right** unit is the unit object of the fusion category $\mathcal{C}_j$.
 In other words, the left unit of $\mathcal{C}_{ij}$ is the unique object of the multifusion category $\mathcal{C}$ for which
@@ -136,15 +134,15 @@ We can also immediately see that for a bimodule subcategory $\mathcal{C}_{ij}$, 
 $$\mathcal{C}_{ij} \times \mathcal{C}_{ji} \rightarrow \mathcal{C}_i,$$
 
 just like what we concluded when considering opposite module categories outside of the multifusion structure.
-### 2-category and coloring
+### 2-category and colouring
 Multifusion categories can also be interpreted as 2-categories.
 We still interpret the objects of this 2-category the same way.
 The 1-morphisms are the subcategories themselves, and the 2-morphisms the morphisms of the multifusion category.
-The graphical calculus of monoidal 1-categories can be extended to 2-categories by use of *colorings* [henriques2020](@cite).
-We have previously differed between module strands and fusion strands by the color of the strand itself.
-However, in 2-categories the strands (1-morphisms) separate regions which are colored based on the fusion categories they are representing.
-Since we draw the strands vertically, a single strand results in a left and right region, and the colorings will determine the fusion category which fuses from the left or right with that single strand.
-In particular, fusion strands necessarily have the same coloring on the left and right, while module strands have a mismatching coloring.
+The graphical calculus of monoidal 1-categories can be extended to 2-categories by use of *colourings* [henriques2020](@cite).
+We have previously differed between module strands and fusion strands by the colour of the strand itself.
+However, in 2-categories the strands (1-morphisms) separate regions which are coloured based on the fusion categories they are representing.
+Since we draw the strands vertically, a single strand results in a left and right region, and the colourings determine the fusion category which fuses from the left or right with that single strand.
+In particular, fusion strands necessarily have the same colouring on the left and right, while module strands have a mismatching colouring.
 
 The simplest non-trivial fusion diagram is a trivalent junction:
 
@@ -152,16 +150,13 @@ The simplest non-trivial fusion diagram is a trivalent junction:
 <img src="../img/Nsymbol_coloring.svg" alt="" width="70%" class="color-invertible"/>
 ``` 
 
-The most general case is the top left figure, where all three regions have a different coloring.
-The top middle region having the same coloring from the top left and top right strands follow from the delta function in the tensor product definition.
-However, this most general trivalent junction with three colorings will never be needed.
-In short, we will always be considering a single bimodule category $\mathcal{C}_{ij}$ at a time, and the only other non-diagonal subcategory which fuses with this is its opposite $\mathcal{C}_{ji}$.
-This is displayed in the top middle and right.
-Similarly, two colorings are required when considering the fusion between a fusion and module strand, shown in the bottom left and middle figure.
-The simplest trivalent junctions boil down to fusions within fusion categories, which is obviously drawn with just one color.
+The most general case is the top left figure, where all three regions have a different colour.
+The top middle region having the same colouring from the top left and top right strands follows from the delta function in the tensor product definition.
+Two colourings are required when considering the fusion between a fusion and module strand, shown in the bottom left and middle figure.
+The simplest trivalent junctions boil down to fusions within fusion categories, which is obviously drawn with just one colour.
 This is shown in the bottom right.
 
-With this coloring system, we can specify which associator must be called to perform a particular F-move.
+With this colouring system, we can specify which associator must be called to perform a particular F-move.
 Such an F-move would look like
 
 ```@raw html
@@ -171,7 +166,7 @@ Such an F-move would look like
 ### Why opposite module categories end up being necessary in MultiTensorKit
 
 One of the common manipulations which can act on a tensor map is the transposition of vector spaces.
-We will refer to this as the bending of legs.
+We refer to this as the bending of legs.
 One of the elementary bends is the **right bend**, where one of the tensor legs is bent along the right from the codomain to the domain, or vice versa.
 At the level of the tensor, a covariant index becomes contravariant, or vice versa.
 Similarly, a **left bend** can also be performed, bending the leg along the left.
@@ -184,7 +179,7 @@ In particular, at the level of fusion trees we can also draw arrows on the stran
 
 In principle, choosing to bend, e.g., codomain legs to the right and domain legs to left is an arbitrary choice, but would require to distinguish between left and right transposes.
 However, TensorKit.jl is implemented in a way that does not differentiate the two.
-In particular, we do not have to worry about this when considering categorical symmetries where, in principle, the left and right dual of an object are not equivalent.
+Notably, we do not have to worry about this when considering categorical symmetries where, in principle, the left and right dual of an object are not equivalent.
 This is because this left-right symmetry is guaranteed when considering unitary fusion categories, which is what is done in TensorKit and necessarily in MultiTensorKit.
 
 For this reason, at the level of the fusion trees the topological move that is performed to bend the legs along the right is called a **B-move**.
@@ -202,14 +197,14 @@ Consequently,
 $$\mathcal{M}^* \simeq \mathcal{M}^\text{op}.$$
 
 In the multifusion setting, this can also be seen graphically.
-By keeping track of the colorings and the directions of the arrows of the legs, one can see that we need to slightly modify the expression for the B-move to the following:
+By keeping track of the colourings and the directions of the arrows of the legs, one can see that we need to slightly modify the expression for the B-move to the following:
 
 ```@raw html
 <img src="../img/Bmove_MF.svg" alt="" width="90%" class="color-invertible"/>
 ``` 
 
 where by $\mathbb{1}_k$ we mean the unit of $\mathcal{C}_k$.
-Note how we keep the color subscripts for the dual object, but in reality they switch since the arrow direction is reversed.
+Note how we keep the colour subscripts for the dual object, but in reality they switch since the arrow direction is reversed.
 
 ### More on the topological data: gauge choices and distilling properties of the subcategories
 
@@ -222,7 +217,7 @@ for $b$ in the same fusion category.
 This can be straightforwardly generalised to multifusion categories.
 This requires a particular partial gauging of these trivalent vertices.
 
-Besides the triangle identities, the (multi)fusion category must also fulfill the **pentagon equations**.
+Besides the triangle identities, the (multi)fusion category must also fulfil the **pentagon equations**.
 These encapsulate the two identical manners to evaluating the fusion of four objects in the (multi)fusion category.
 Every fusion category's F-symbols must satisfy these individually, but also the (bi)module associators between bimodule and fusion categories.
 One can check that, for every pair of fusion categories, their bimodule category and opposite bimodule category, there are 32 pentagon equations to be satisfied.
@@ -232,11 +227,11 @@ In the multifusion notation, they can be represented by
 <img src="../img/pentagon_colored.svg" alt="" width="100%" class="color-invertible"/>
 ``` 
 
-The most generic F-move contains 4 colors.
+The most generic F-move contains 4 colours.
 For that reason, MultiTensorKit requires the F-symbol data to be provided as some data file (currently .txt) with 4 + 6 + 4 + 2 = 16 columns.
-The first 4 refer to the colors, the following 6 label the simple objects of the corresponding subcategories, the next 4 label multiplicities, and the final 2 provide the real and imaginary value of the F-symbol itself.
+The first 4 refer to the colours, the following 6 label the simple objects of the corresponding subcategories, the next 4 label multiplicities, and the final 2 provide the real and imaginary value of the F-symbol itself.
 
-In a similar manner, the N-symbols contain maximally three colors, so these data must provide 3 columns labeling the colors, 3 columns labeling the simple objects and a final column with the dimension of the corresponding vector space.
+In a similar manner, the N-symbols contain maximally three colours, so these data must provide 3 columns labeling the colours, 3 columns labeling the simple objects and a final column with the dimension of the corresponding vector space.
 
 Besides the B-move (and closely related A-move, which we do not illustrate), we can also see how the quantum dimension and Frobenius-Schur indicator expressions get modified.
 We already know that an F-move of the form $F^{c \bar{c} c}_{c}$ needs to be evaluated for these topological data, which is in fact another gauge fixing.
@@ -250,7 +245,7 @@ However, this assumption is no longer required within TensorKit and can be relax
 
 The above gauge fixing is a property of the unitary gauge.
 By choosing appropriate bases, one can transform the F-symbols of a (multi)fusion category to be unitary matrices.
-More details on the importance of unitary topological data can be found in the [TensorKit](https://jutho.github.io/TensorKit.jl/stable/man/categories/#ss_topologicalfusion) documentation.
+More details on the importance of unitary topological data can be found in the [TensorKit](https://quantumkithub.github.io/TensorKit.jl/stable/appendix/categories/#ss_topologicalfusion) documentation.
 
 ### Braiding
 Sectors provided by MultiTensorKit do *not* support braiding.
@@ -273,7 +268,7 @@ One can easily check that the fusion rules of $\mathsf{Ising}$ match with those 
 Additionally, the fusion between $\mathsf{Vec}$ and $\mathsf{Vec}^\text{op}$ (and vice-versa) giving every object in $\mathcal{C}_1$ ($\mathcal{C}_2$) is consistent with $\sigma \times \sigma^* = 1 + \psi$.
 This particular example can be found in [TensorKitSectors](https://github.com/QuantumKitHub/TensorKitSectors.jl).
 
-This construction can be generalised to $\mathcal{C}_1 = \mathcal{C}_2 = \mathsf{Rep}(\mathbb{G})$ with $\mathbb{G}$ a finite abelian group, such that the entire multifusion category is Morita equivalent to $\mathsf{Rep}(\mathbb{G})$ and can be evaluated as the Tambara-Yamagami category $\mathsf{TY}(\mathbb{G})$ (with positive Frobenius-Schur indicator for our purposes), and $\mathsf{Vec}$ will represent the duality object which squares to all invertible objects of the original group.
+This construction can be generalised to $\mathcal{C}_1 = \mathcal{C}_2 = \mathsf{Rep}(\mathbb{G})$ with $\mathbb{G}$ a finite abelian group, such that the entire multifusion category is Morita equivalent to $\mathsf{Rep}(\mathbb{G})$ and can be evaluated as the Tambara-Yamagami category $\mathsf{TY}(\mathbb{G})$ (with positive Frobenius-Schur indicator for our purposes), and $\mathsf{Vec}$ represents the duality object which squares to all invertible objects of the original group.
 To be exact, one of the diagonal fusion categories should be $\mathsf{Vec_{\mathbb{G}}}$ for the correct Morita dual relation, but it is known for abelian groups that this is isomorphic to $\mathsf{Rep}(\mathbb{G})$.
 
 The example $\mathcal{C}_1 = \mathsf{Rep}(\mathbb{A}_4)$ is worked out more in detail in the [guiding example](@ref implementation).

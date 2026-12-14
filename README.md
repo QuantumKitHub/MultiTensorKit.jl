@@ -1,6 +1,6 @@
 # MultiTensorKit.jl
 
-[TensorKit.jl](https://github.com/jutho/TensorKit.jl) extension for multi-fusion categories.
+[TensorKit.jl](https://github.com/QuantumKitHub/TensorKit.jl) extension for multi-fusion categories.
 
 
 | **Documentation** | **Digital Object Identifier** |

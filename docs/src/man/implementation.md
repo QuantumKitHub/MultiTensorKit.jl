@@ -1,21 +1,23 @@
 # [Symmetric tensor networks: $\mathbb{A}_4$ as a guiding example](@id implementation)
-This tutorial is dedicated to explaining how MultiTensorKit was implemented to be compatible with with TensorKit and MPSKit for matrix product state simulations.
+This tutorial is dedicated to explaining how MultiTensorKit was implemented to be compatible with TensorKit and MPSKit for matrix product state simulations.
 This section should be largely self-contained and is meant to be a practical guide to using MultiTensorKit.
-In particular, we will be making a generalised anyonic spin chain.
-We will demonstrate how to reproduce the entanglement spectra found in [Lootens_2024](@cite).
+In particular, we construct a generalised anyonic spin chain.
+We demonstrate how to reproduce the entanglement spectra found in [Lootens_2024](@cite).
 The model considered there is a spin-1 Heisenberg model with additional terms to break the usual $\mathsf{SO(3)}$ symmetry to $\mathsf{Rep}(\mathbb{A}_4)$, while having a non-trivial phase diagram and relatively easy Hamiltonian to write down.
 
-This will be done with the `A4Object = BimoduleSector{:A4}` `Sector`, which is the multifusion category which contains the structure of the module categories over $\mathsf{Rep}(\mathbb{A}_4)$.
+This is done with the `A4Object = BimoduleSector{:A4}` `Sector`, which is the multifusion category which contains the structure of the module categories over $\mathsf{Rep}(\mathbb{A}_4)$.
 Since there are 7 module categories, `A4Object` is a $r=7$ multifusion category.
 There are 3 fusion categories up to equivalence:
 - ``\mathsf{Vec}_{\mathbb{A}_4}``: the category of $\mathbb{A}_4$-graded vector spaces. The group $\mathbb{A}_4$ is order $4!/2 = 12$ and has thus 12 simple objects.
 - ``\mathsf{Rep}(\mathbb{A}_4)``: the irreducible representations of the group $\mathbb{A}_4$, of which there are 4. One is the trivial representation, two are one-dimensional non-trivial and the last is three-dimensional.
 - ``\mathsf{Rep(H)}``: the representation category of some Hopf algebra which does not have a name. It has 6 simple objects, 2 of which are two-dimensional and 4 which form a $\mathbb{Z}_2 \times \mathbb{Z}_2$ group structure under fusion.
 
-For this example, we will require the following packages:
+For this example, we require the following packages:
 ````julia
 using TensorKit, MultiTensorKit, MPSKit, MPSKitModels, Plots
 ````
+
+We use MPSKit v0.14.0 API here.
 
 ## Identifying the simple objects
 We first need to select which fusion category we wish to use to grade the physical Hilbert space, and which fusion category to represent e.g. the symmetry category.
@@ -31,7 +33,7 @@ Thus, the 7 module categories $\mathcal{R}$ one can choose over $\mathsf{Rep}(\m
 - ``\mathsf{Rep^\psi(\mathbb{Z}_2 \times \mathbb{Z}_2)}``,
 - ``\mathsf{Rep^\psi(A_4)}``.
   
-When referring to specific fusion and module categories, we will use this non-multifusion notation.
+When referring to specific fusion and module categories, we use this non-multifusion notation.
 
 Now that we have identified the fusion and module categories, we want to select the relevant objects we wish to place in our graded spaces.
 Unfortunately, due to the nature of how the N-symbol and F-symbol data are generated, the objects of the fusion subcategories are not ordered such that `label = 1` corresponds to the unit object.
@@ -72,7 +74,7 @@ D4 = A4Object(6, 6, 4) # 3d irrep
 ````
 Since we want to replicate a spin-1 Heisenberg model, it makes sense to use the 3-dimensional irrep to grade the physical space, and thus construct our Hamiltonian.
 We don't illustrate here how to derive the considered Hamiltonian in a $\mathsf{Rep}(\mathbb{A}_4)$ basis, but simply give it.
-For now, we construct a finite-size spin chain; below we will repeat the calculation for an infinite system.
+For now, we construct a finite-size spin chain; below we repeat the calculation for an infinite system.
 
 ````julia
 P = Vect[A4Object](D4 => 1) # physical space
@@ -108,7 +110,7 @@ H3 = @mpoham sum(2im * h3{i,j} for (i, j) in nearest_neighbours(lattice))
 H = H1 + J1 * H2 + J2 * H3
 ````
 
-For the matrix product state, we will select $\mathsf{Vec}$ as the module category for now:
+For the matrix product state, we select $\mathsf{Vec}$ as the module category for now:
 ````julia
 M = A4Object(1, 6, 1) # Vec
 ````
@@ -125,9 +127,9 @@ init_mps = FiniteMPS(L, P, V; left = Vb, right = Vb)
 
 ## Two-site DMRG and the entanglement spectrum
 We can now look to find the ground state of the Hamiltonian with two-site DMRG.
-We use this instead of the "usual" one-site DMRG because the two-site algorithm will smartly fill up the blocks of the local tensor during the sweep, allowing one to initialise as a product state in one block and more likely avoid local minima, a common occurence in symmetric tensor network simulations.
+We use this instead of the "usual" one-site DMRG because the two-site algorithm smartly fills up the blocks of the local tensor during the sweep, allowing one to initialise as a product state in one block and more likely avoid local minima, a common occurrence in symmetric tensor network simulations.
 ````julia
-dmrg2alg = DMRG2(; verbosity = 2, tol = 1e-7, trunc = trunctol(; atol = 1e-4 / sqrt(dim(M))))
+dmrg2alg = DMRG2(; verbosity = 2, tol = 1e-7, trscheme = trunctol(; atol = 1e-4 / sqrt(dim(M))))
 ψ, _ = find_groundstate(init_mps, H, dmrg2alg)
 ````
 The truncation scheme keyword argument is mandatory when calling `DMRG2` in MPSKit.
@@ -154,10 +156,11 @@ entanglementplot(ψ; site = round(Int, L/2))
 Consider a quantum lattice model with its symmetries determining the phase diagram.
 For every phase in the phase diagram, the dual model for which the ground state maximally breaks all symmetries spontaneously is the one where the entanglement is minimised and the tensor network is represented most efficiently [Lootens_2024](@cite).
 Let us confirm this result, starting with the $\mathbb{A}_4$-symmetric phase whose ideal dual model is in the $\mathsf{Rep}(\mathbb{A}_4)$ spontaneous symmetry breaking phase.
-The code will look exactly the same as above, except the virtual space of the MPS will change to be graded by the other module categories:
+The code looks exactly the same as above, except the virtual space of the MPS changes to be graded by the other module categories:
 
 ````julia
-module_numlabels(i) = MultiTensorKit._numlabels(A4Object, i, 6) 
+module_numlabels(i) = MultiTensorKit._numlabels(A4Object, i, 6)
+i = 1 # iterate over i
 V = Vect[A4Object]((i, 6, label) => D for label in 1:module_numlabels(i))
 Vb = Vect[A4Object](first(sectors(V)) => 1) # not all charges on boundary, play around with what is there
 ````
@@ -177,8 +180,8 @@ This plot should be compared to [Lootens_2024; Figure 2](@cite).
     - `exact_diagonalization`: the `sector` keyword argument now requires a simple object in $\mathcal{D}$, since this is the fusion category which specifies the bond algebra from which the Hamiltonian is constructed. This is equivalent to adding a charged leg on the leftmost (or rightmost) virtual space of the MPS in conventional MPS cases. This will default to the unit of $\mathcal{D}$ if not specified.
 
 ## Differences with the infinite case
-We can repeat the above calcalations also for an infinite system.
-The `lattice` variable will change, as well as the MPS constructor and the algorithm:
+We can repeat the above calculations also for an infinite system.
+The `lattice` variable changes, as well as the MPS constructor and the algorithm:
 ````julia
 lattice = InfiniteChain(1)
 init = InfiniteMPS([P], [V])
