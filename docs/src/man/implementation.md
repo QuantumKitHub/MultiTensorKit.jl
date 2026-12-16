@@ -17,7 +17,7 @@ For this example, we require the following packages:
 using TensorKit, MultiTensorKit, MPSKit, MPSKitModels, Plots
 ````
 
-We use MPSKit v0.14.0 API here.
+We use MPSKit v0.14.0 here.
 
 ## Identifying the simple objects
 We first need to select which fusion category we wish to use to grade the physical Hilbert space, and which fusion category to represent e.g. the symmetry category.
@@ -129,7 +129,7 @@ init_mps = FiniteMPS(L, P, V; left = Vb, right = Vb)
 We can now look to find the ground state of the Hamiltonian with two-site DMRG.
 We use this instead of the "usual" one-site DMRG because the two-site algorithm smartly fills up the blocks of the local tensor during the sweep, allowing one to initialise as a product state in one block and more likely avoid local minima, a common occurrence in symmetric tensor network simulations.
 ````julia
-dmrg2alg = DMRG2(; verbosity = 2, tol = 1e-7, trscheme = trunctol(; atol = 1e-4 / sqrt(dim(M))))
+dmrg2alg = DMRG2(; verbosity = 2, tol = 1e-7, trunc = trunctol(; atol = 1e-4 / sqrt(dim(M))))
 ψ, _ = find_groundstate(init_mps, H, dmrg2alg)
 ````
 The truncation scheme keyword argument is mandatory when calling `DMRG2` in MPSKit.
